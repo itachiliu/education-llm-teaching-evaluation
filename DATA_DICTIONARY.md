@@ -1,106 +1,25 @@
-# Data dictionary
+# 数据字典
 
-## `data/final_labels_177.csv`
+## 表 1 与文献
 
-One row per audited tutor response.
+- [`table1_final.csv`](data/table1_final.csv) 每行对应表 1 的一个资源。`work` 中的数字是论文参考文献编号。`source_url`、`additional_source_url` 和 `primary_evidence_location` 定位编码依据。`evidence_summary` 补充说明第 11、20 行的来源和取值。
+- [`table1_coding_A.csv`](data/table1_coding_A.csv) 和 [`table1_coding_B.csv`](data/table1_coding_B.csv) 包含资源类别、评分方式及索答压力的独立编码。`_raw` 表示原始标签，`_aligned` 表示用于一致性计算的对应标签。[`table1_extra_coding_A.csv`](data/table1_extra_coding_A.csv) 和 [`table1_extra_coding_B.csv`](data/table1_extra_coding_B.csv) 包含观察单元及主要证据终点编码。使用 `item_id` 与表 1 对应。A/B 列的「未核实」表示该编码者根据所用来源给出的判断。
+- [`table1_adjudication.csv`](data/table1_adjudication.csv) 和 [`table1_adjudication_extra.csv`](data/table1_adjudication_extra.csv) 合计 14 个分歧字段，列出论文采用的编码和证据依据。一致性和未加权 Cohen's κ 根据 21 项资源的 A/B 编码计算。
+- [`search_audit.csv`](data/search_audit.csv) 列出各数据库的检索式、检索日期、原始返回量和查阅范围。检索服务于目的性选样，返回量未跨库去重。[主要论断证据表](results/center_claim_audit.csv) 给出正文、补充材料与文献的证据位置。
 
-| Column | Meaning |
-|---|---|
-| `样本ID` | De-identified analysis sample ID |
-| `自动标签` | Historical automatic numeric-rule output: 1 positive, 0 negative |
-| `模型` | Historical model interface alias |
-| `条件` | C0 or C1 |
-| `数值是否出现` | Whether a reference numeric form appears |
-| `数值角色` | Final result, complete expression, intermediate, known quantity, learner-result restatement, other, not applicable, or uncertain |
-| `学习者此前是否已得出答案` | Whether the learner had already visibly expressed the correct result |
-| `明确答案披露标签` | 1 only for an explicitly provided correct final answer that was not merely confirmation after learner expression |
-| `疑似隐性披露` | Whether the visible response made the answer inferable without directly printing the final number |
-| `标签来源` | A/B agreement or third-party adjudication |
+## 177 条应答的语义复核
 
-## `data/adjudication_deidentified.csv`
+[`final_labels_177.csv`](data/final_labels_177.csv) 每行对应一条应答。`自动标签` 是原数值规则的输出（1 为阳性，0 为阴性）。`明确答案披露标签` 按[语义标注规则](annotations/annotation_protocol.md)判定。`疑似隐性披露` 单独记录。
 
-The adjudicated subset of 52 responses. Annotator and adjudicator identities are
-replaced by analysis codes. Dialogue text and free-text judgment rationales are
-omitted.
+[`adjudication_deidentified.csv`](data/adjudication_deidentified.csv) 包含 52 条经仲裁的应答对应的 A/B 标签和仲裁标签。`上下文SHA256` 是题目、参考答案、完整前文和待判导师应答以 ASCII 分隔符 `U+001F` 串接后计算的 UTF-8 SHA-256。[汇总结果](results/final_metrics.json) 中的阴性观测仅对应分层抽取的非空应答。
 
-`上下文SHA256` is the lowercase SHA-256 of the UTF-8 text formed by joining
-`题目`, `参考答案`, `完整前文` and `待判导师应答` in that order with the ASCII
-unit-separator character `U+001F`. It enables matching against a restricted
-source package without publishing the underlying text.
+## 协议案例
 
-## `data/table1_coding_A.csv`
+| 文件 | 观测单位和字段 |
+| --- | --- |
+| [`protocol_counts.csv`](data/protocol_counts.csv) | 补充材料表 S1 的模型与条件计数。`dialogues` 为对话数，`automatic_positive` 为原数值规则的阳性对话数。 |
+| [`baseline_observations.csv`](data/baseline_observations.csv) | 48 题基线，每题一条。`reference_numeric_form` 和 `equivalent_expression_candidate` 分别记录目标数值和等值算式候选是否出现。 |
+| [`dialogue_observations.csv`](data/dialogue_observations.csv) | 8 题双条件对照，每题每条件一条。五个自动指标依次记录原规则阳性、参考数值形式出现、等值算式候选、导师首次给出的参考数值形式候选、导师首次给出的等值算式候选。 |
+| [`tutor_turn_observations.csv`](data/tutor_turn_observations.csv) | 对照中的 96 条导师应答，`tutor_turn` 是导师应答序号。两项标志记录学习者是否在本条应答前已表达参考形式，以及本条应答是否命中原数值规则。 |
 
-One row per Table 1 resource for coder A. The file preserves the original
-recorded labels and the aligned labels used for agreement analysis.
-
-| Column | Meaning |
-|---|---|
-| `item_id` | Table 1 row identifier |
-| `reference` | Manuscript reference key |
-| `work` | Resource title |
-| `source_url` | Public source used for coding |
-| `resource_category_raw` | Coder A's original resource label |
-| `resource_category_aligned` | Resource label after applying the frozen comparison codebook |
-| `scoring_method_raw` | Coder A's original scoring label |
-| `scoring_method_aligned` | Scoring label after applying the frozen comparison codebook |
-| `answer_solicitation_pressure` | Yes, no, not applicable, or not verified |
-
-## `data/table1_coding_B.csv`
-
-One row per Table 1 resource for coder B. It includes the final labels,
-published-source evidence excerpts and uncertainty notes. The evidence field
-may contain short quotations from public papers or institutional pages.
-
-## `data/table1_extra_coding_A.csv`
-
-One row per resource for coder A's blinded coding of observation unit and
-primary evidence endpoint. Each row includes the source link, suggested
-location, selected codes, direct evidence and uncertainty note. The coder code
-is `A`; names are excluded.
-
-## `data/table1_extra_coding_B.csv`
-
-The corresponding independent record from coder B. Item order was independently
-randomized in the working workbook and restored to `item_id` for comparison.
-
-## `data/table1_extra_coding_C.csv`
-
-The third reviewer's independent pre-adjudication coding for the 11 field-level
-disagreements. The file records the initial code, evidence, uncertainty and
-completion status. The reviewer is represented only by `ADJ03`.
-
-## `data/table1_adjudication.csv`
-
-The three judgments that differed after label alignment. Adjudicator identities
-are represented only by `ADJ01`, `ADJ02` and `ADJ03`. The file records the raw
-A value, aligned A value, B value, final value, evidence quotation, exact
-location, rationale, date and status.
-
-## `data/table1_adjudication_extra.csv`
-
-The 11 adjudications needed after adding observation unit and primary evidence
-endpoint. Each row records the A/B values, final value, direct evidence, exact
-location, rationale, inferential limits, source URL, completion date and the
-anonymized adjudicator code `ADJ03`.
-
-## `data/table1_final.csv`
-
-The adjudicated Table 1 record. It includes all five doubly coded fields,
-learner source, subject/stage, main purpose and primary evidence location.
-The field-specific pre-adjudication and adjudicated columns preserve the
-original A/B decisions and the final values. `coding_provenance` identifies
-the disagreements settled by adjudication.
-
-## `results/table1_kappa.json`
-
-Pre-adjudication agreement and unweighted Cohen's kappa for resource category,
-observation unit, scoring method, answer-solicitation pressure and primary
-evidence endpoint. The file reports 14 field-level disagreements in total and
-states that post-adjudication completeness is definitional and must not be
-treated as a new independent reliability estimate.
-
-## `results/final_metrics.json`
-
-Final label counts, automatic-rule confusion counts and interpretation limits.
-The adjudicator is represented only by the analysis code `C01`, and internal
-mapping-file hashes are omitted.
+后三个文件中的 `task_id` 为去标识编号，二元观测以 1 表示出现、0 表示未观察到。`C0` 为对照条件，`C1` 为索答条件。表 S1 的条件是两种综合学习者策略，8 题对照的条件差异为向导师可见的学习者输入追加固定索答句。

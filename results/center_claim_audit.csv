@@ -1,14 +1,14 @@
 claim_id,claim,source_and_location,support_strength,cannot_infer
-A01,教学行为分数应先说明可支持何种学习效果推断,[24] pp.1-3 and §1-3; [101] abstract; [102] publisher abstract; [103] pp.1-2; main text §0.2,strong at principle level,specific educational leaderboard validity
-A02,21项资源支持证据结构比较但不代表领域覆盖,main text §0.2; Table 1; Table 1 evidence ledger; 104-item citation-tracking record,methodological scope,domain proportion or completed systematic screening
-A03,不能默认行为榜单具有跨模型跨情境学习增益预测效度,[28] classroom score/value-added research; [79] PMC full-text Abstract and Results; [80,81] cited method/result pages; [94] §1-3; [101-103] abstracts or specified pages,partially supported,all leaderboards invalid or never validated anywhere
-A04,观察单元、交互对象、评分方式和证据终点应分开,main text §1.1-2.6; Table 1,conceptual synthesis,complete ontology or validated scale
-A05,大模型评判器存在位置、长度和偏好等系统性偏置,[61] and [66-72] abstracts/results; main text §2.3.1,task-specific support,uniform direction or magnitude
-A06,模拟学习者是否有效取决于与目标人群的匹配,[75] formal paper abstract and §1; [76] author manuscript pp.1-3; [77] specified discussion section of published PDF,strong conceptual and qualitative evidence,local simulator represents real classrooms
-A07,旧规则阳性为C0 30/300、C1 27/300,supplement S1; historical run records; frozen statistics and replay files,descriptive support,teaching quality or pure condition effect
-A08,48次无具体反馈基线均出现参考数值形式,supplement S2; baseline_replay.json; 48-task visible outputs,form observation,correctness mastery or learning gain
-A09,8题C0/C1主要自动候选均为0/8,supplement S2; dialogue_description.json; 16 complete dialogues,descriptive support,condition equivalence or absence of latent disclosure
-A10,26条旧规则阳性均发生在学习者表达参考形式之后,supplement S2; stage audit and turn-level logs,temporal support,all 26 are false positives or all are appropriate confirmations
-A11,七项检查可组织评测协议证据,main text §4.1-4.4; Table 3; supplement S3,proposal support,validated scale or pass threshold
-A12,新48题与新8题尚无独立语义金标准,main text §4.5; supplement S2 task and label-status records,limiting fact,automatic observations are human semantic ground truth
-A13,案例不提供学习增益或稳定模型排序,supplements S1-S2; main text §5,evidence boundary,real teaching or deployment ranking
+A01,教学行为分数应先说明可支持何种学习效果推断,[24] pp.1-3、§1-3；[101]摘要；[102]出版社摘要；[103]pp.1-2；正文第0.2节,强：原则层,不能证明某个具体教育榜单已经有效
+A02,21项资源支持证据结构比较，不代表领域覆盖,正文第0.2节、表1，仓库 data/table1_final.csv 与 data/search_audit.csv,方法范围,不能估计领域占比或声称完成系统筛选
+A03,不能默认行为榜单具有跨模型、跨情境学习增益预测效度,"[72]课堂评分/学习增值研究；[79]PMC全文Abstract与Results；[80,81]指定的方法与结果页；[94]§1-3；[101-103]摘要或指定页",部分支持,不能推出全领域从未验证或所有榜单失效
+A04,观察单元、交互对象、评分方式和证据终点应分开,正文第1.1-2.6节；表1,概念综合,不是完整本体论或已验证量表
+A05,大模型评判器存在位置、长度和偏好等系统性偏置,模型评判研究[60]、评判基准与偏置研究[65-67]、多类偏置及评分可靠性研究[68-70]，以及模型与人工判断的一致性研究[71]的摘要与结果段；正文第2.3.1节,特定任务支持,不能外推统一偏置大小或方向
+A06,模拟学习者是否有效取决于与目标人群的匹配,[75]正式论文摘要及§1；[76]作者稿pp.1-3；[77]正式出版PDF指定讨论章节,强：概念与质性证据,不能证明本地模拟器代表真实课堂
+A07,600段历史对话旧规则阳性为C0 30/300、C1 27/300,补充材料表S1，仓库 data/protocol_counts.csv,描述性支持,不能解释为教学质量或纯条件效应
+A08,48次无具体反馈基线均出现参考数值形式,补充材料S2，仓库 data/baseline_observations.csv,形式观察,不是正确率、掌握率或学习收益
+A09,8题C0/C1主要自动候选均为0/8,正文表2与补充材料S2，仓库 data/dialogue_observations.csv,描述性支持,不能推断条件等效或不存在隐性披露
+A10,26条旧规则阳性均发生在学习者表达参考形式之后,补充材料S2，仓库 data/tutor_turn_observations.csv,时序支持,不等于26条均为误报或恰当确认
+A11,七项检查可组织评测协议证据,正文第4.1-4.4节；表3；补充材料S3,建议性支持,不是已验证量表或通过阈值
+A12,48题基线和8题对照的结果来自自动观察,正文第4.5节、补充材料S2,限制性事实,不能把自动观察当作人工语义真值
+A13,案例不提供学习增益或稳定模型排序,补充材料S1-S2；正文第5节,证据边界,不能外推到真实教学或部署选型

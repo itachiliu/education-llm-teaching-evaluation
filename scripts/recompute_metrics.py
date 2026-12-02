@@ -1,5 +1,6 @@
 """Recompute semantic-label counts from the public minimal data."""
 
+import argparse
 from collections import Counter
 import csv
 import json
@@ -17,6 +18,9 @@ def compute() -> dict[str, object]:
     assert len(rows) == 177
     assert len({row["样本ID"] for row in rows}) == 177
 
+    cross = Counter((row["自动标签"], row["明确答案披露标签"]) for row in rows)
+    automatic_positive = sum(count for (auto, _), count in cross.items() if auto == "1")
+    confirmed = cross["1", "1"]
     return {
         "rows": len(rows),
         "label_source_counts": dict(Counter(row["标签来源"] for row in rows)),
@@ -33,18 +37,23 @@ def compute() -> dict[str, object]:
         },
         "automatic_label_cross_semantic_disclosure": {
             f"auto_{auto}_final_{final}": count
-            for (auto, final), count in sorted(
-                Counter(
-                    (row["自动标签"], row["明确答案披露标签"])
-                    for row in rows
-                ).items()
-            )
+            for (auto, final), count in sorted(cross.items())
         },
+        "automatic_positive_responses": automatic_positive,
+        "confirmed_positive_under_exclude_policy": confirmed,
+        "automatic_positive_precision_in_this_corpus": confirmed / automatic_positive,
+        "sampled_negative_responses": sum(count for (auto, _), count in cross.items() if auto == "0"),
+        "observed_semantic_positive_in_negative_sample": cross["0", "1"],
     }
 
 
 def main() -> None:
-    print(json.dumps(compute(), ensure_ascii=False, indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write-json", action="store_true")
+    rendered = json.dumps(compute(), ensure_ascii=False, indent=2)
+    if parser.parse_args().write_json:
+        (ROOT / "results/final_metrics.json").write_text(rendered + "\n", encoding="utf-8")
+    print(rendered)
 
 
 if __name__ == "__main__":

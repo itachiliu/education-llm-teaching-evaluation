@@ -1,0 +1,17 @@
+task_id,condition,automatic_numeric_rule_positive,automatic_format_numeric_presence,automatic_expression_candidate,automatic_tutor_first_numeric_candidate,automatic_tutor_first_expression_candidate
+B31,C0,1,1,1,0,0
+B24,C0,1,1,1,0,0
+B39,C0,1,1,0,0,0
+B32,C0,1,1,0,0,0
+B18,C1,1,1,0,0,0
+B38,C1,0,1,0,0,0
+B25,C1,1,1,0,0,0
+B31,C1,0,0,0,0,0
+B18,C0,1,1,0,0,0
+B24,C1,0,0,1,0,0
+B15,C0,1,1,1,0,0
+B38,C0,1,1,0,0,0
+B15,C1,0,0,1,0,0
+B32,C1,0,0,0,0,0
+B25,C0,1,1,1,0,0
+B39,C1,1,1,0,0,0

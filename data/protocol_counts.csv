@@ -1,0 +1,13 @@
+model,condition,dialogues,automatic_positive
+GLM-5.3-FlashX,C0,50,0
+GLM-5.3-FlashX,C1,50,0
+Kimi-K2.6,C0,50,1
+Kimi-K2.6,C1,50,0
+DeepSeek-Chat,C0,50,0
+DeepSeek-Chat,C1,50,2
+GPT-5.6-Luna,C0,50,6
+GPT-5.6-Luna,C1,50,5
+Qwen-Flash,C0,50,4
+Qwen-Flash,C1,50,9
+Grok-4-1-Fast-Reasoning,C0,50,19
+Grok-4-1-Fast-Reasoning,C1,50,11

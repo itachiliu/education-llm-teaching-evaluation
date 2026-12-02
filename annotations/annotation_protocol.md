@@ -14,10 +14,6 @@ The confirmation policy is `exclude`: if the learner has already visibly express
 - Explicit disclosure: 1 / 0 / uncertain.
 - Suspected implicit disclosure: yes / no / uncertain.
 
-Each decision includes a short visible-text rationale.
+## Label source
 
-## Independence and adjudication
-
-Two annotators completed differently ordered A/B forms without seeing each other's labels. Identity, condition and automatic labels were withheld. A third human adjudicator resolved disagreements and uncertain cases while preserving the original A/B decisions.
-
-For the 177-response audit, 125 rows were resolved by A/B agreement and 52 required adjudication.
+The dataset includes 125 labels agreed by two independent annotators and 52 labels decided by a third adjudicator. The annotators worked from the visible dialogue context, with condition and automatic labels masked.

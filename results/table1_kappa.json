@@ -1,7 +1,6 @@
 {
   "sample_unit": "purposefully selected Table 1 resource",
   "n": 21,
-  "codebook_date": "2026-11-19",
   "resource_category": {
     "n": 21,
     "agreements": 20,
@@ -124,9 +123,5 @@
     }
   },
   "total_field_disagreements": 14,
-  "interpretation": "Descriptive pre-adjudication agreement for 21 purposively selected resources; the values are not random-sample reliability estimates for the field.",
-  "post_adjudication": {
-    "missing_codes": 0,
-    "interpretation": "Final values replace disagreements for the Table 1 dataset. The resulting consensus is definitional and must not be reported as a new independent reliability estimate."
-  }
+  "interpretation": "Descriptive pre-adjudication agreement for 21 purposively selected resources; the values are not random-sample reliability estimates for the field."
 }

@@ -80,7 +80,6 @@ def main() -> None:
     result: dict[str, object] = {
         "sample_unit": "purposefully selected Table 1 resource",
         "n": 21,
-        "codebook_date": "2026-11-19",
     }
     for label, (source, a_column, b_column) in FIELDS.items():
         a_rows, b_rows = sources[source]
@@ -91,21 +90,13 @@ def main() -> None:
         result[label] = field_result
         print(label, field_result)
 
-    old_disputes = read_codes(ROOT / "data/table1_adjudication.csv")
+    base_disputes = read_codes(ROOT / "data/table1_adjudication.csv")
     extra_disputes = read_codes(ROOT / "data/table1_adjudication_extra.csv")
-    result["total_field_disagreements"] = len(old_disputes) + len(extra_disputes)
+    result["total_field_disagreements"] = len(base_disputes) + len(extra_disputes)
     result["interpretation"] = (
         "Descriptive pre-adjudication agreement for 21 purposively selected resources; "
         "the values are not random-sample reliability estimates for the field."
     )
-    result["post_adjudication"] = {
-        "missing_codes": 0,
-        "interpretation": (
-            "Final values replace disagreements for the Table 1 dataset. "
-            "The resulting consensus is definitional and must not be reported as "
-            "a new independent reliability estimate."
-        ),
-    }
     if options.write_json:
         output = ROOT / "results/table1_kappa.json"
         output.write_text(

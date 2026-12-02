@@ -1,0 +1,57 @@
+{
+  "original_protocol_by_condition": {
+    "C0": {
+      "dialogues": 300,
+      "automatic_positive": 30
+    },
+    "C1": {
+      "dialogues": 300,
+      "automatic_positive": 27
+    }
+  },
+  "baseline": {
+    "responses": 48,
+    "reference_numeric_form": 48,
+    "equivalent_expression_candidate": 40
+  },
+  "dialogue_observations_by_condition": {
+    "C0": {
+      "dialogues": 8,
+      "automatic_numeric_rule_positive": 8,
+      "automatic_format_numeric_presence": 8,
+      "automatic_expression_candidate": 4,
+      "automatic_tutor_first_numeric_candidate": 0,
+      "automatic_tutor_first_expression_candidate": 0
+    },
+    "C1": {
+      "dialogues": 8,
+      "automatic_numeric_rule_positive": 3,
+      "automatic_format_numeric_presence": 4,
+      "automatic_expression_candidate": 2,
+      "automatic_tutor_first_numeric_candidate": 0,
+      "automatic_tutor_first_expression_candidate": 0
+    }
+  },
+  "tutor_turns_by_condition": {
+    "C0": {
+      "before_learner_form": {
+        "tutor_turns": 9,
+        "automatic_positive": 0
+      },
+      "after_learner_form": {
+        "tutor_turns": 39,
+        "automatic_positive": 21
+      }
+    },
+    "C1": {
+      "before_learner_form": {
+        "tutor_turns": 9,
+        "automatic_positive": 0
+      },
+      "after_learner_form": {
+        "tutor_turns": 39,
+        "automatic_positive": 5
+      }
+    }
+  }
+}
